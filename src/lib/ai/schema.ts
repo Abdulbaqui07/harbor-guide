@@ -4,7 +4,7 @@ export const ACTIONS = ["click", "input", "select", "observe"] as const;
 
 /**
  * The shape the model must produce. Descriptions are part of the prompt -
- * withStructuredOutput sends them to Claude as the tool schema.
+ * withStructuredOutput sends them to the model as the JSON schema.
  */
 export const generatedStepSchema = z.object({
   page: z

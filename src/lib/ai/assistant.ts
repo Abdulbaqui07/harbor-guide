@@ -1,8 +1,8 @@
-import { ChatAnthropic } from "@langchain/anthropic";
 import { z } from "zod";
 import { HumanMessage, SystemMessage } from "@langchain/core/messages";
 import inventoryJson from "./ui-inventory.json";
 import type { Inventory } from "./schema";
+import { chatModel } from "./model";
 
 const inventory = inventoryJson as Inventory;
 
@@ -48,34 +48,24 @@ export async function askAssistant(input: {
 }): Promise<AssistantResult> {
   const pageEntry = input.page ? inventory[input.page] : undefined;
 
-  const model = new ChatAnthropic({
-    model: "claude-sonnet-5",
-    maxTokens: 1024,
-  });
+  const model = chatModel({ maxTokens: 1024, temperature: 0.2 });
 
-  const system = new SystemMessage({
-    content: [
-      {
-        type: "text",
-        // Stable across every question, so cache it rather than re-billing it.
-        cache_control: { type: "ephemeral" },
-        text: [
-          "You are the in-app assistant for Harbor Terminal Portal. You help users who are",
-          "looking at the application right now and do not know what to do next.",
-          "",
-          DOMAIN,
-          "",
-          "Rules:",
-          "- Answer only from what you are told here. If you do not know, say so and suggest",
-          "  where in the app they could look.",
-          "- Never invent a control, a page, a container number or a policy.",
-          "- Only set targetId to a data-tutorial-id listed for the user's current page.",
-          "- Only set tutorialSlug to a slug from the tutorial list.",
-          "- Be brief. Three sentences at most.",
-        ].join("\n"),
-      },
-    ],
-  });
+  const system = new SystemMessage(
+    [
+      "You are the in-app assistant for Harbor Terminal Portal. You help users who are",
+      "looking at the application right now and do not know what to do next.",
+      "",
+      DOMAIN,
+      "",
+      "Rules:",
+      "- Answer only from what you are told here. If you do not know, say so and suggest",
+      "  where in the app they could look.",
+      "- Never invent a control, a page, a container number or a policy.",
+      "- Only set targetId to a data-tutorial-id listed for the user's current page.",
+      "- Only set tutorialSlug to a slug from the tutorial list.",
+      "- Be brief. Three sentences at most.",
+    ].join("\n"),
+  );
 
   const human = new HumanMessage(
     [
@@ -100,7 +90,11 @@ export async function askAssistant(input: {
   );
 
   const res = await model
-    .withStructuredOutput(answerSchema, { name: "answer", includeRaw: true })
+    .withStructuredOutput(answerSchema, {
+      name: "answer",
+      method: "jsonSchema",
+      includeRaw: true,
+    })
     .invoke([system, human]);
 
   const parsed = res.parsed;

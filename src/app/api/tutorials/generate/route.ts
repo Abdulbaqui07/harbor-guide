@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { generateTutorial } from "@/lib/ai/generate";
+import { isModelConfigured } from "@/lib/ai/model";
 import { saveGeneratedTutorial } from "@/lib/tutorials";
 import { getSession } from "@/lib/session";
 
@@ -40,7 +41,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Sign in to generate." }, { status: 401 });
   }
 
-  if (!process.env.ANTHROPIC_API_KEY) {
+  if (!isModelConfigured()) {
     return NextResponse.json(
       { error: "Generation is not configured on this deployment." },
       { status: 503 },

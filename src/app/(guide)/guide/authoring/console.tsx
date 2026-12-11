@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { costOf } from "@/lib/ai/pricing";
 
 type Step = {
   page: string;
@@ -58,9 +59,7 @@ export default function AuthoringConsole() {
     }
   }
 
-  const cost = result?.usage
-    ? (result.usage.input / 1e6) * 5 + (result.usage.output / 1e6) * 25
-    : null;
+  const cost = result?.usage ? costOf(result.usage) : null;
 
   const field =
     "mt-1.5 w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm outline-none transition-colors focus:border-accent";
@@ -71,10 +70,10 @@ export default function AuthoringConsole() {
         Harbor Guide · Authoring
       </p>
       <h1 className="mt-3 text-2xl font-semibold tracking-tight">
-        Write a tutorial with Claude
+        Write a tutorial with AI
       </h1>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-        Describe what a user should learn. Claude reads the application&apos;s
+        Describe what a user should learn. The model reads the application&apos;s
         element inventory and returns structured steps - never code, and never a
         selector it invented.
       </p>
@@ -132,7 +131,7 @@ export default function AuthoringConsole() {
 
         {busy && (
           <p className="mt-4 text-sm text-muted">
-            Claude is reading the inventory and drafting steps. Usually 25-35
+            The model is reading the inventory and drafting steps. Usually 5-15
             seconds.
           </p>
         )}

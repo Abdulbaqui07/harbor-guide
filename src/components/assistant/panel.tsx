@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { START_EVENT } from "@/components/tutorial/help-button";
+import { MODEL_LABEL, costOf } from "@/lib/ai/pricing";
 
 type Answer = {
   answer: string;
@@ -16,9 +17,6 @@ const SUGGESTIONS = [
   "How do I book a collection?",
 ];
 
-// Standard Sonnet 5 rates, so the figure does not move when intro pricing ends.
-const IN_PER_MTOK = 3;
-const OUT_PER_MTOK = 15;
 
 export default function AssistantPanel() {
   const [open, setOpen] = useState(false);
@@ -69,10 +67,7 @@ export default function AssistantPanel() {
     setOpen(false);
   }
 
-  const cost = result?.usage
-    ? (result.usage.input / 1e6) * IN_PER_MTOK +
-      (result.usage.output / 1e6) * OUT_PER_MTOK
-    : null;
+  const cost = result?.usage ? costOf(result.usage) : null;
 
   if (!open) {
     return (
@@ -176,7 +171,7 @@ export default function AssistantPanel() {
 
           {cost !== null && (
             <p className="mt-3 font-mono text-[10px] text-muted">
-              claude-sonnet-5 · {result.usage!.input}/{result.usage!.output} tokens · ${cost.toFixed(4)}
+              {MODEL_LABEL} ·{result.usage!.input}/{result.usage!.output} tokens · ${cost.toFixed(4)}
             </p>
           )}
         </div>

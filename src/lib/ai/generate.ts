@@ -1,4 +1,3 @@
-import { ChatAnthropic } from "@langchain/anthropic";
 import { ChatPromptTemplate } from "@langchain/core/prompts";
 import inventoryJson from "./ui-inventory.json";
 import {
@@ -8,6 +7,7 @@ import {
   type Inventory,
   type ValidationIssue,
 } from "./schema";
+import { chatModel } from "./model";
 
 export const inventory = inventoryJson as Inventory;
 
@@ -75,14 +75,12 @@ export type GenerationResult = {
 };
 
 export async function generateTutorial(goal: string): Promise<GenerationResult> {
-  const model = new ChatAnthropic({
-    model: "claude-opus-5",
-    maxTokens: 8000,
-  });
+  const model = chatModel({ maxTokens: 8000, temperature: 0.3 });
 
   const chain = prompt.pipe(
     model.withStructuredOutput(generatedTutorialSchema, {
       name: "tutorial",
+      method: "jsonSchema",
       includeRaw: true,
     }),
   );

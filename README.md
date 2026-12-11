@@ -71,13 +71,14 @@ emits.
 
 [`/guide/authoring`](https://harbor-guide.vercel.app/guide/authoring) writes a
 tutorial from a plain-English goal, using **LangChain.js** with
-`ChatAnthropic` and `withStructuredOutput()` against a zod schema - Claude
-returns validated step records, never prose and never code. Roughly 20 seconds
-and $0.06 per tutorial.
+`ChatOpenAI` pointed at DeepSeek V4.1 Flash (served by Verda's
+OpenAI-compatible endpoint) and `withStructuredOutput()` against a zod schema,
+enforced as a JSON schema - the model returns validated step records, never
+prose and never code. A few seconds and well under a cent per tutorial.
 
 Two guardrails, and the second exists because the first was not enough:
 
-**A selector allowlist.** Claude only ever sees an inventory of real pages and
+**A selector allowlist.** The model only ever sees an inventory of real pages and
 element IDs harvested from the running app. Anything it references outside that
 set is dropped and reported.
 
@@ -113,9 +114,8 @@ carry out is worse than no suggestion. Asking "why can't I collect this
 container?" on a held container returns the answer, highlights the holds panel,
 and offers the tutorial that covers it.
 
-It runs on `claude-sonnet-5` at roughly $0.008 a question, against
-`claude-opus-5` for tutorial authoring where output is long and quality matters
-more than latency. Both endpoints require a session: they spend money per call,
+Both features run on `deepseek-4-1-flash-1017` ($0.075 / $0.30 per million
+tokens in / out), well under a cent a question. Both endpoints require a session: they spend money per call,
 and an ungated one on a public URL is a spend button.
 
 ## Running it
@@ -132,7 +132,9 @@ npm run dev
 |---|---|
 | `DATABASE_URL` | Neon Postgres connection string |
 | `AUTH_SECRET` | signing key for the session cookie |
-| `ANTHROPIC_API_KEY` | only needed for AI authoring |
+| `DEEPSEEK_API_KEY` | Verda inference key; needed for AI authoring and the assistant |
+| `DEEPSEEK_BASE_URL` | optional, defaults to `https://inference.verda.com/v1` |
+| `DEEPSEEK_MODEL` | optional, defaults to `deepseek-4-1-flash-1017` |
 
 ## Verification
 
@@ -151,7 +153,7 @@ production - a progress write cancelled mid-navigation was invisible locally.
 ## Stack
 
 Next.js 16 (App Router) · React 19 · TypeScript · Tailwind 4 · Neon Postgres ·
-`jose` for JWT sessions · zod · LangChain.js + Claude Opus 5 · Playwright ·
+`jose` for JWT sessions · zod · LangChain.js + DeepSeek V4.1 Flash · Playwright ·
 Vercel, functions pinned to `fra1` beside the database.
 
 ## Deliberately not here

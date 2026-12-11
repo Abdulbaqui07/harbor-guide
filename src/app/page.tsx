@@ -82,7 +82,7 @@ export default function Home() {
         <h2 className="text-sm font-semibold">Where the AI is</h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
           Two places, both behind the demo sign-in. The onboarding steps can be
-          written by Claude from a plain-English goal, and every screen has an
+          written by AI from a plain-English goal, and every screen has an
           assistant that answers questions about the controls actually in front
           of you. Sign in with the credentials shown on the login page.
         </p>

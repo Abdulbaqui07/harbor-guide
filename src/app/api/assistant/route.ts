@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { askAssistant } from "@/lib/ai/assistant";
+import { isModelConfigured } from "@/lib/ai/model";
 import { getSession } from "@/lib/session";
 import { listTutorials } from "@/lib/tutorials";
 
@@ -30,7 +31,7 @@ export async function POST(req: Request) {
   if (!(await getSession())) {
     return NextResponse.json({ error: "Sign in to ask." }, { status: 401 });
   }
-  if (!process.env.ANTHROPIC_API_KEY) {
+  if (!isModelConfigured()) {
     return NextResponse.json(
       { error: "The assistant is not configured on this deployment." },
       { status: 503 },
