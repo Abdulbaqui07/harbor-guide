@@ -135,6 +135,7 @@ npm run dev
 | `GEMINI_MODEL` | optional, defaults to `gemini-3.5-flash` |
 | `GEMINI_BASE_URL` | optional, defaults to Gemini's OpenAI-compatible endpoint |
 | `GEMINI_REASONING_EFFORT` | optional, defaults to `none` (thinking off) |
+| `GEMINI_PAID_TIER` | set to `true` once Gemini billing is on; until then the AI endpoints refuse EEA, Swiss and UK visitors, as Gemini's free-tier terms require |
 
 ## Verification
 

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { askAssistant } from "@/lib/ai/assistant";
 import { isModelConfigured } from "@/lib/ai/model";
+import { isRegionBlocked, REGION_BLOCKED_MESSAGE } from "@/lib/ai/region";
 import { getSession } from "@/lib/session";
 import { listTutorials } from "@/lib/tutorials";
 
@@ -30,6 +31,9 @@ export async function POST(req: Request) {
   // Every answer costs money, so it needs the same session as the portal.
   if (!(await getSession())) {
     return NextResponse.json({ error: "Sign in to ask." }, { status: 401 });
+  }
+  if (isRegionBlocked(req)) {
+    return NextResponse.json({ error: REGION_BLOCKED_MESSAGE }, { status: 451 });
   }
   if (!isModelConfigured()) {
     return NextResponse.json(

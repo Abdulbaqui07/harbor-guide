@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { START_EVENT } from "@/components/tutorial/help-button";
 import { MODEL_LABEL, costOf } from "@/lib/ai/pricing";
 
@@ -115,6 +116,14 @@ export default function AssistantPanel() {
           {busy ? "Thinking..." : "Ask"}
         </button>
       </form>
+
+      <p className="mt-2 text-[11px] leading-snug text-muted">
+        Answered by Google Gemini. Do not enter personal or confidential
+        information.{" "}
+        <Link href="/privacy" className="underline hover:text-accent">
+          Privacy
+        </Link>
+      </p>
 
       {!result && !busy && (
         <div className="mt-3 flex flex-wrap gap-1.5">

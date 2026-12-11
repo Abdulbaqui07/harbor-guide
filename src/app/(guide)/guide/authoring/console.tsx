@@ -77,6 +77,13 @@ export default function AuthoringConsole() {
         element inventory and returns structured steps - never code, and never a
         selector it invented.
       </p>
+      <p className="mt-2 max-w-2xl text-xs leading-relaxed text-muted">
+        Goals are sent to Google Gemini. Do not enter personal or confidential
+        information.{" "}
+        <Link href="/privacy" className="underline hover:text-accent">
+          Privacy
+        </Link>
+      </p>
 
       <section className="mt-8 rounded-xl border border-border bg-surface p-6">
         <label htmlFor="goal" className="block text-sm font-medium">

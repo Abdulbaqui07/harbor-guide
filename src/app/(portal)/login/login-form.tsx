@@ -85,9 +85,14 @@ export default function LoginForm() {
         Demo account - operator@harbor.dev / harbor123
       </p>
 
-      <Link href="/" className="mt-6 text-sm text-muted hover:text-accent">
-        ← Back to overview
-      </Link>
+      <div className="mt-6 flex gap-4 text-sm text-muted">
+        <Link href="/" className="hover:text-accent">
+          ← Back to overview
+        </Link>
+        <Link href="/privacy" className="hover:text-accent">
+          Privacy
+        </Link>
+      </div>
     </main>
   );
 }

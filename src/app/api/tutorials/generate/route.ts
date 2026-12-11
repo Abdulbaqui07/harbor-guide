@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { generateTutorial } from "@/lib/ai/generate";
 import { isModelConfigured } from "@/lib/ai/model";
+import { isRegionBlocked, REGION_BLOCKED_MESSAGE } from "@/lib/ai/region";
 import { saveGeneratedTutorial } from "@/lib/tutorials";
 import { getSession } from "@/lib/session";
 
@@ -41,6 +42,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Sign in to generate." }, { status: 401 });
   }
 
+  if (isRegionBlocked(req)) {
+    return NextResponse.json({ error: REGION_BLOCKED_MESSAGE }, { status: 451 });
+  }
   if (!isModelConfigured()) {
     return NextResponse.json(
       { error: "Generation is not configured on this deployment." },

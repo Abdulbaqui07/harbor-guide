@@ -96,6 +96,10 @@ export default function Home() {
         <Link href="/api/health" className="hover:text-accent">
           /api/health
         </Link>
+        <span className="mx-2">·</span>
+        <Link href="/privacy" className="hover:text-accent">
+          privacy
+        </Link>
       </footer>
     </main>
   );
