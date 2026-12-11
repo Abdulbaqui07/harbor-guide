@@ -71,7 +71,7 @@ emits.
 
 [`/guide/authoring`](https://harbor-guide.vercel.app/guide/authoring) writes a
 tutorial from a plain-English goal, using **LangChain.js** with
-`ChatOpenAI` pointed at DeepSeek V4.1 Flash (served by Verda's
+`ChatOpenAI` pointed at Google Gemini Flash (through Gemini's
 OpenAI-compatible endpoint) and `withStructuredOutput()` against a zod schema,
 enforced as a JSON schema - the model returns validated step records, never
 prose and never code. A few seconds and well under a cent per tutorial.
@@ -114,8 +114,7 @@ carry out is worse than no suggestion. Asking "why can't I collect this
 container?" on a held container returns the answer, highlights the holds panel,
 and offers the tutorial that covers it.
 
-Both features run on `deepseek-4-1-flash-1017` ($0.075 / $0.30 per million
-tokens in / out), well under a cent a question. Both endpoints require a session: they spend money per call,
+Both features run on `gemini-3.5-flash` with thinking off, well under a cent a question. Both endpoints require a session: they spend money per call,
 and an ungated one on a public URL is a spend button.
 
 ## Running it
@@ -132,9 +131,10 @@ npm run dev
 |---|---|
 | `DATABASE_URL` | Neon Postgres connection string |
 | `AUTH_SECRET` | signing key for the session cookie |
-| `DEEPSEEK_API_KEY` | Verda inference key; needed for AI authoring and the assistant |
-| `DEEPSEEK_BASE_URL` | optional, defaults to `https://inference.verda.com/v1` |
-| `DEEPSEEK_MODEL` | optional, defaults to `deepseek-4-1-flash-1017` |
+| `GEMINI_API_KEY` | Google AI Studio key; needed for AI authoring and the assistant |
+| `GEMINI_MODEL` | optional, defaults to `gemini-3.5-flash` |
+| `GEMINI_BASE_URL` | optional, defaults to Gemini's OpenAI-compatible endpoint |
+| `GEMINI_REASONING_EFFORT` | optional, defaults to `none` (thinking off) |
 
 ## Verification
 
@@ -153,7 +153,7 @@ production - a progress write cancelled mid-navigation was invisible locally.
 ## Stack
 
 Next.js 16 (App Router) · React 19 · TypeScript · Tailwind 4 · Neon Postgres ·
-`jose` for JWT sessions · zod · LangChain.js + DeepSeek V4.1 Flash · Playwright ·
+`jose` for JWT sessions · zod · LangChain.js + Gemini Flash · Playwright ·
 Vercel, functions pinned to `fra1` beside the database.
 
 ## Deliberately not here

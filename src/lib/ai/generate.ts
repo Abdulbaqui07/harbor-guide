@@ -75,7 +75,7 @@ export type GenerationResult = {
 };
 
 export async function generateTutorial(goal: string): Promise<GenerationResult> {
-  const model = chatModel({ maxTokens: 8000, temperature: 0.3 });
+  const model = chatModel({ maxTokens: 8000, temperature: 0.3, timeoutMs: 45_000, maxRetries: 1 });
 
   const chain = prompt.pipe(
     model.withStructuredOutput(generatedTutorialSchema, {

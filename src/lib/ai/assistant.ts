@@ -48,7 +48,7 @@ export async function askAssistant(input: {
 }): Promise<AssistantResult> {
   const pageEntry = input.page ? inventory[input.page] : undefined;
 
-  const model = chatModel({ maxTokens: 1024, temperature: 0.2 });
+  const model = chatModel({ maxTokens: 1024, temperature: 0.2, timeoutMs: 15_000, maxRetries: 2 });
 
   const system = new SystemMessage(
     [
